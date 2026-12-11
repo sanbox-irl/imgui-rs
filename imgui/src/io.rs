@@ -564,10 +564,7 @@ fn test_io_memory_layout() {
                 config_windows_move_from_title_bar_only,
                 ConfigWindowsMoveFromTitleBarOnly
             );
-            assert_field_offset!(
-                config_scrollbar_scroll_by_page,
-                ConfigScrollbarScrollByPage
-            );
+            assert_field_offset!(config_scrollbar_scroll_by_page, ConfigScrollbarScrollByPage);
             assert_field_offset!(backend_platform_name, BackendPlatformName);
             assert_field_offset!(backend_renderer_name, BackendRendererName);
             assert_field_offset!(backend_platform_user_data, BackendPlatformUserData);

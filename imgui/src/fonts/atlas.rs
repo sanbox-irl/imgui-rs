@@ -460,6 +460,7 @@ impl std::ops::DerefMut for SharedFontAtlas {
 impl SharedFontAtlas {
     #[doc(alias = "ImFontAtlas", alias = "ImFontAtlas::ImFontAtlas")]
     pub fn create() -> SharedFontAtlas {
+        crate::ensure_allocator();
         SharedFontAtlas(unsafe { Rc::new(sys::ImFontAtlas_ImFontAtlas()) })
     }
 

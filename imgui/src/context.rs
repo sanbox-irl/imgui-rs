@@ -225,6 +225,7 @@ impl Context {
     }
     fn create_internal(mut shared_font_atlas: Option<SharedFontAtlas>) -> Self {
         let _guard = CTX_MUTEX.lock();
+        crate::ensure_allocator();
         assert!(
             no_current_context(),
             "A new active context cannot be created, because another one already exists"
@@ -326,6 +327,7 @@ impl SuspendedContext {
     }
     fn create_internal(shared_font_atlas: Option<SharedFontAtlas>) -> Self {
         let _guard = CTX_MUTEX.lock();
+        crate::ensure_allocator();
         let raw = unsafe { sys::igCreateContext(ptr::null_mut()) };
         let ctx = Context {
             raw,

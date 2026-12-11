@@ -176,8 +176,18 @@ mod tables;
 mod test;
 pub mod text_filter;
 mod utils;
+#[cfg(all(target_arch = "wasm32", target_os = "unknown", not(feature = "wasm")))]
+mod wasm_alloc;
 mod widget;
 mod window;
+
+/// Makes sure Dear ImGui has an allocator before it's asked to allocate. Only
+/// `wasm32-unknown-unknown` needs to do anything; see `wasm_alloc`.
+#[inline]
+pub(crate) fn ensure_allocator() {
+    #[cfg(all(target_arch = "wasm32", target_os = "unknown", not(feature = "wasm")))]
+    wasm_alloc::install();
+}
 
 // Used by macros. Underscores are just to make it clear it's not part of the
 // public API.
